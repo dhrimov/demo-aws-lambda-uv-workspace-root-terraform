@@ -1,0 +1,40 @@
+# The workspace root is the Lambda itself: a real [project] plus
+# [tool.uv.workspace]. The shared lib under libs/ is a member. Both share one
+# uv.lock.
+[project]
+# The distribution name normalises to the package directory (alarm_insights/).
+# Be aware that package-python-function derives the package name for its
+# nested-zip loader from the distribution name. If the two ever diverge, the
+# >250 MiB fallback ships a loader the handler never imports.
+name = "alarm-insights"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "common",
+    "pydantic>=2.14.4",
+]
+
+[tool.uv.sources]
+common = { workspace = true }
+
+[tool.uv.workspace]
+members = ["libs/*"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+# importlib mode lets test files in different members share a name.
+addopts = "--import-mode=importlib"
+testpaths = ["tests", "libs"]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# module-name is derived from the project name. Only the flat layout needs
+# spelling out, since uv defaults to src/.
+module-root = ""
