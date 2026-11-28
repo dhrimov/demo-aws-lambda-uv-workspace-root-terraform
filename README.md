@@ -2,7 +2,7 @@
 
 In this repo, I show a small end-to-end example of a Python Lambda that is the root of a uv workspace. A shared local library is a workspace member, and the two share one `uv.lock`. The Lambda is packaged into an arm64 zip with a GitHub Action, then deployed with Terraform.
 
-<!-- TODO: link the new post once it is published -->
+I wrote about this layout on my blog: [Package Several Python AWS Lambdas from One uv Workspace](https://dhrimov.dev/blog/uv-workspace-aws-lambda-packaging). This README is the short version, enough to get the Lambda deployed. The post compares the workspace layouts and explains when the Lambda as the root fits.
 
 This repo builds on my earlier posts:
 
